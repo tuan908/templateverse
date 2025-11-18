@@ -9,10 +9,11 @@ import EditorHeader from '@/components/editor/header'
 import LivePreview from '@/components/editor/live-preview'
 import ExportModal from '@/components/editor/export-modal'
 
+const date = new Date();
 export default function EditorPage() {
   const [activeTab, setActiveTab] = useState('layout')
   const [showExport, setShowExport] = useState(false)
-  const [lastSaved, setLastSaved] = useState(new Date())
+  const [lastSaved, setLastSaved] = useState(date)
 
   return (
     <main className="w-full h-screen bg-slate-50 flex flex-col">

@@ -1,10 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import { X, Download, Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Radio } from '@/components/ui/radio'
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Switch } from '@/components/ui/switch'
+import { cn } from '@/lib/utils'
+import { Check, Download, X } from 'lucide-react'
+import { useState } from 'react'
 
 interface ExportModalProps {
   onClose: () => void
@@ -89,23 +90,16 @@ export default function ExportModal({ onClose }: ExportModalProps) {
 
           {/* Export Options */}
           <div className="space-y-3">
-            {exportOptions.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => setSelectedOption(option.id)}
-                className={`w-full p-4 rounded-xl border-2 transition-all text-left ${
-                  selectedOption === option.id
-                    ? 'border-teal-600 bg-teal-50'
-                    : 'border-slate-200 bg-white hover:border-slate-300'
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <Radio
+              <RadioGroup>
+              {exportOptions.map((option) => (
+                <div key={option.id} className="flex items-start gap-3">
+                  <RadioGroupItem
+                    value={option.id}
                     checked={selectedOption === option.id}
-                    onCheckedChange={() => setSelectedOption(option.id)}
+                    onChange={() => setSelectedOption(option.id)}
                   />
                   <div className="flex-1">
-                    <h4 className={`font-semibold ${selectedOption === option.id ? 'text-teal-600' : 'text-slate-900'}`}>
+                    <h4 className={cn(`font-semibold`, selectedOption === option.id ? 'text-teal-600' : 'text-slate-900')}>
                       {option.title}
                     </h4>
                     <p className="text-xs text-slate-600 mt-1">{option.description}</p>
@@ -115,8 +109,8 @@ export default function ExportModal({ onClose }: ExportModalProps) {
                     </div>
                   </div>
                 </div>
-              </button>
-            ))}
+              ))}
+              </RadioGroup>
           </div>
 
           {/* Add-ons */}
